@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mar — Portfolio</title>
-<meta name="description" content="Hola, Soy Martina Monastra" />
+<title>Martina Monastra — Portfolio</title>
+<meta name="description" content="Portfolio de Martina Monastra: diseño web, desarrollo y proyectos de tecnología digital." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -106,6 +106,33 @@
   .grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
   @media (max-width: 760px){ .grid{ grid-template-columns: 1fr; } }
 
+  /* ── Sección destacada (proyecto estrella) ── */
+  #destacado{ padding-top: 64px; padding-bottom: 64px; }
+  .featured-eyebrow{
+    font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+    letter-spacing: .08em; color: var(--mustard); text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .featured-card{
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 0;
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    background: var(--card);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .featured-card:hover{ transform: translateY(-4px); box-shadow: 0 18px 40px rgba(30,38,32,.10); }
+  .featured-text{ padding: 40px; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+  .featured-text h3{ font-family: 'Fraunces', serif; font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 700; }
+  .featured-tagline{ font-family: 'Fraunces', serif; font-style: italic; font-size: 1.15rem; color: var(--green); }
+  .featured-text p.desc{ color: var(--ink-soft); font-size: .98rem; }
+  .featured-visual{
+    background: linear-gradient(150deg, #3A7D5C 0%, #2D6A4F 45%, #1E2620 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    color: #DCEDE3; min-height: 300px; padding: 24px; text-align: center;
+  }
+  .featured-visual .pebble-name{ font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; color: #fff; }
+  .featured-visual .pebble-url{ font-family: 'JetBrains Mono', monospace; font-size: .85rem; opacity: .85; }
+  @media (max-width: 760px){ .featured-card{ grid-template-columns: 1fr; } .featured-visual{ min-height: 200px; } }
+
   /* ── Tarjeta "navegador" (proyectos web) ── */
   .browser-card{
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
@@ -129,6 +156,7 @@
     aspect-ratio: 16 / 9; background: var(--green-soft);
     display: flex; align-items: center; justify-content: center;
     color: var(--green); font-family: 'Fraunces', serif; font-size: 1.3rem; font-style: italic;
+    text-align: center; padding: 12px;
   }
   /* Para usar una captura real: borrá el contenido del div .browser-screen
      y agregá <img src="captura.png" alt="..." style="width:100%;height:100%;object-fit:cover"> */
@@ -202,6 +230,7 @@
   <div class="nav-inner">
     <a class="logo" href="#">Martina<span>.</span></a>
     <div class="nav-links">
+      <a href="#destacado">Pebble</a>
       <a href="#diseno">Diseño web</a>
       <a href="#codigo">Código</a>
       <a href="#sobre-mi">Sobre mí</a>
@@ -216,22 +245,51 @@
     <h1>Hola, soy Martina Monastra.<br>
       Bienvenido a <em>mi rincón digital</em>.</h1>
     <p>
-      Estudio la Licenciatura en Tecnología Digital en la Universidad Torcuato Di Tella, 
-      donde me formo de manera integral en el mundo del software: 
-      programación, ciencia de datos, sistemas y diseño. 
+      Estudio la Licenciatura en Tecnología Digital en la Universidad Torcuato Di Tella,
+      donde me formo de manera integral en el mundo del software:
+      programación, ciencia de datos, sistemas y diseño.
       Estos proyectos son una muestra de lo que voy construyendo en el camino.
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#diseno">Ver proyectos</a>
+      <a class="btn btn-primary" href="#destacado">Ver proyectos</a>
       <a class="btn btn-ghost" href="https://github.com/Martinamonastra20" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </header>
 
+<!-- ── PROYECTO DESTACADO: PEBBLE ── -->
+<section id="destacado">
+  <div class="wrap">
+    <p class="featured-eyebrow">Proyecto destacado</p>
+    <article class="featured-card">
+      <div class="featured-text">
+        <h3>Pebble</h3>
+        <p class="featured-tagline">Ya se conocieron. Todavía no lo saben.</p>
+        <p class="desc">
+          App de citas basada en <strong>gemelos digitales</strong>: agentes de IA que
+          conversan de forma autónoma para descubrir compatibilidad real antes del primer
+          contacto. Un proyecto de producto completo — concepto, narrativa de marca, diseño
+          de la experiencia y desarrollo web, con dominio propio y registro abierto a la beta.
+        </p>
+        <div class="tags">
+          <span class="tag">Producto</span><span class="tag">IA</span><span class="tag">Diseño UX</span><span class="tag">Web</span>
+        </div>
+        <div class="card-links">
+          <a href="https://pebble.ar/" target="_blank" rel="noopener">Visitar pebble.ar →</a>
+        </div>
+      </div>
+      <div class="featured-visual">
+        <span class="pebble-name">Pebble</span>
+        <span class="pebble-url">pebble.ar</span>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section id="diseno">
   <div class="wrap">
     <h2>Diseño web</h2>
-    <p class="section-sub">Páginas interactivas hechas con HTML y CSS. Cada una tiene demo en vivo en GitHub Pages.</p>
+    <p class="section-sub">Páginas y visualizaciones interactivas. Cada una tiene su demo en vivo.</p>
     <div class="grid">
 
       <!-- Proyecto 1: Shrek -->
@@ -256,38 +314,15 @@
           </div>
         </div>
       </article>
-<!-- Proyecto pebble  -->
+
+      <!-- Proyecto 2: Maqueta de deporte -->
       <article class="browser-card">
         <div class="browser-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="url">https://pebble.ar/</span>
-        </div>
-        <div class="browser-screen">Pebble — sitio web de una aplicación en desarrollo </div>
-        <div class="card-body">
-          <h3>Pebble</h3>
-          <p>
-            Landing page y concepto de producto de Pebble, una app de citas basada en "gemelos digitales": 
-            agentes de IA que conversan de forma autónoma para descubrir compatibilidad real antes del primer contacto.
-            Diseño, narrativa de marca y desarrollo web, con dominio propio y registro a la beta.
-            
-          </p>
-          <div class="tags">
-            <span class="tag">IA</span><span class="tag">Producto</span><span class="tag">Diseño UI/UX</span>
-          </div>
-          <div class="card-links">
-            <a href="https://pebble.ar/" target="_blank" rel="noopener">Ver demo →</a>
-          </div>
-        </div>
-      </article>
-      <!-- Proyecto 2: completar -->
-      <article class="browser-card">
-        <div class="browser-bar">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="url">masallavd-deporte....vercel.app</span>
+          <span class="url">masallavd-deporte.vercel.app</span>
         </div>
         <div class="browser-screen">Maqueta de deporte</div>
         <div class="card-body">
-          <!-- EDITAR: ajustá el nombre y la descripción a tu gusto -->
           <h3>Maqueta de deporte</h3>
           <p>
             Sitio web interactivo sobre deporte, desarrollado con Svelte y Vite.
@@ -302,19 +337,20 @@
           </div>
         </div>
       </article>
-<!-- Proyecto : completar -->
+
+      <!-- Proyecto 3: Proyecto de escalas -->
       <article class="browser-card">
         <div class="browser-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="url">masallavd-deporte....vercel.app</span>
+          <span class="url">vd-parcial-astrada-monastra.vercel.app</span>
         </div>
-        <div class="browser-screen">Proyecto de escalas</div>
+        <div class="browser-screen">Visualización de datos — natalidad en China</div>
         <div class="card-body">
-          <!-- EDITAR: ajustá el nombre y la descripción a tu gusto -->
           <h3>Proyecto de escalas</h3>
           <p>
-            Sitio web interactivo sobre la natalidad en China, con el objetivo de aprender a usar escalas con HTML, CSS y Svelte.
-            Proyecto grupal con diseño visual propio.
+            Visualización de datos interactiva sobre la natalidad en China, enfocada en el
+            uso de escalas para representar datos. Proyecto grupal con diseño visual propio,
+            hecho con Svelte, HTML y CSS.
           </p>
           <div class="tags">
             <span class="tag">Svelte</span><span class="tag">HTML</span><span class="tag">CSS</span>
@@ -325,7 +361,8 @@
           </div>
         </div>
       </article>
-      <!-- Proyecto 3: Kit de diseño Discord Premium -->
+
+      <!-- Proyecto 4: Kit de diseño Discord Premium -->
       <article class="browser-card">
         <div class="browser-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
@@ -437,27 +474,28 @@
       <div>
         <h2>Sobre mí</h2>
         <p>
-          <!-- EDITAR: contá tu historia con tus palabras -->
-          Soy estudiante de Tecnologia Digital en la Universidad Torcuato Di Tella. Lo que más me
-          atrae es construir cosas que la gente pueda ver y usar: por eso disfruto tanto
-          una página web bien diseñada como un algoritmo eficiente.
+          Soy estudiante de la Licenciatura en Tecnología Digital en la Universidad Torcuato
+          Di Tella, una formación que combina programación, datos, sistemas y diseño de
+          productos digitales. Lo que más me atrae es construir cosas que la gente pueda ver
+          y usar: desde una página con identidad propia hasta una app pensada de punta a punta.
         </p>
         <p>
           Actualmente curso materias de algoritmos y estructuras de datos, redes de
-          computadoras e inferencia estadística, y en paralelo exploro ideas propias
-          de desarrollo de apps.
+          computadoras e inferencia estadística, y en paralelo desarrollo Pebble, un proyecto
+          propio de producto que combina IA y diseño de experiencia.
         </p>
       </div>
       <aside class="skills">
         <h3>Herramientas</h3>
         <ul>
           <li>HTML / CSS</li>
+          <li>Svelte</li>
           <li>C++</li>
-          <li>Vercel</li>
-          <li>Figma</li>
           <li>Python</li>
           <li>R / Quarto</li>
+          <li>Figma</li>
           <li>Git / GitHub</li>
+          <li>Vercel</li>
         </ul>
       </aside>
     </div>
@@ -467,7 +505,6 @@
 <section id="contacto" class="contact">
   <p>Si querés ver más de mi trabajo o tenés una propuesta, escribime.</p>
   <div class="contact-links">
-    <!-- EDITAR: tu perfil de LinkedIn (si tenés) -->
     <a class="btn btn-primary" href="mailto:Martinamonastra9@gmail.com">Enviar mail</a>
     <a class="btn btn-ghost" href="https://github.com/Martinamonastra20" target="_blank" rel="noopener">GitHub</a>
     <a class="btn btn-ghost" href="https://www.linkedin.com/in/martina-monastra-aab85a286/" target="_blank" rel="noopener">LinkedIn</a>
@@ -475,7 +512,7 @@
 </section>
 
 <footer>
-  hecho a mano con HTML y CSS — Buenos Aires, 2026
+   Buenos Aires, 2026
 </footer>
 
 </body>
