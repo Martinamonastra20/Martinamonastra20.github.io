@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mar — Portfolio</title>
+<meta name="description" content="Portfolio de Mar: diseño web y proyectos de ciencias de la computación." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg: #FBFBF7;
+    --ink: #1E2620;
+    --ink-soft: #5A665E;
+    --green: #2D6A4F;
+    --green-soft: #DCEDE3;
+    --mustard: #D9A441;
+    --line: #E3E5DD;
+    --card: #FFFFFF;
+    --terminal: #1E2620;
+    --terminal-text: #C9D8CE;
+    --radius: 14px;
+    --max: 1040px;
+  }
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *, *::before, *::after{ animation: none !important; transition: none !important; }
+  }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible{ outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ── Nav ─────────────────────────────── */
+  nav{
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251,251,247,.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    max-width: var(--max); margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .logo{
+    font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.15rem;
+    color: var(--ink); text-decoration: none;
+  }
+  .logo span{ color: var(--green); }
+  .nav-links{ display: flex; gap: 22px; }
+  .nav-links a{
+    color: var(--ink-soft); text-decoration: none;
+    font-size: .9rem; font-weight: 500;
+  }
+  .nav-links a:hover{ color: var(--green); }
+
+  /* ── Hero ────────────────────────────── */
+  header.hero{ padding: 88px 0 72px; border-bottom: 1px solid var(--line); }
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+    letter-spacing: .08em; color: var(--green); text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  h1{
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.08; letter-spacing: -.01em;
+    max-width: 18ch;
+  }
+  h1 em{
+    font-style: italic; font-weight: 500; color: var(--green);
+  }
+  .hero p{
+    margin-top: 22px; max-width: 56ch; color: var(--ink-soft); font-size: 1.05rem;
+  }
+  .hero-actions{ margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn{
+    display: inline-block; text-decoration: none; font-weight: 600; font-size: .92rem;
+    padding: 11px 22px; border-radius: 999px; transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover{ transform: translateY(-1px); }
+  .btn-primary{ background: var(--green); color: #fff; }
+  .btn-primary:hover{ background: #245a42; }
+  .btn-ghost{ border: 1.5px solid var(--line); color: var(--ink); }
+  .btn-ghost:hover{ border-color: var(--green); color: var(--green); }
+
+  /* ── Secciones ───────────────────────── */
+  section{ padding: 72px 0; }
+  section + section{ border-top: 1px solid var(--line); }
+  h2{
+    font-family: 'Fraunces', serif; font-weight: 700;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin-bottom: 8px;
+  }
+  .section-sub{ color: var(--ink-soft); margin-bottom: 40px; max-width: 60ch; }
+
+  .grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 760px){ .grid{ grid-template-columns: 1fr; } }
+
+  /* ── Tarjeta "navegador" (proyectos web) ── */
+  .browser-card{
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .browser-card:hover{ transform: translateY(-4px); box-shadow: 0 14px 32px rgba(30,38,32,.08); }
+  .browser-bar{
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px; border-bottom: 1px solid var(--line); background: #F4F5EF;
+  }
+  .dot{ width: 10px; height: 10px; border-radius: 50%; }
+  .dot:nth-child(1){ background: #E8907E; }
+  .dot:nth-child(2){ background: var(--mustard); }
+  .dot:nth-child(3){ background: #8FBF9F; }
+  .url{
+    font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--ink-soft);
+    margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .browser-screen{
+    aspect-ratio: 16 / 9; background: var(--green-soft);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green); font-family: 'Fraunces', serif; font-size: 1.3rem; font-style: italic;
+  }
+  /* Para usar una captura real: borrá el contenido del div .browser-screen
+     y agregá <img src="captura.png" alt="..." style="width:100%;height:100%;object-fit:cover"> */
+  .card-body{ padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .card-body h3{ font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 700; }
+  .card-body p{ color: var(--ink-soft); font-size: .95rem; flex: 1; }
+  .tags{ display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag{
+    font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+    background: var(--green-soft); color: var(--green);
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .card-links{ display: flex; gap: 16px; font-size: .9rem; font-weight: 600; }
+
+  /* ── Tarjeta "terminal" (proyectos académicos) ── */
+  .terminal-card{
+    background: var(--terminal); color: var(--terminal-text);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .terminal-card:hover{ transform: translateY(-4px); box-shadow: 0 14px 32px rgba(30,38,32,.18); }
+  .terminal-bar{
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px; background: rgba(255,255,255,.06);
+    font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: #8FA797;
+  }
+  .terminal-body{ padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .terminal-body h3{
+    font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 500; color: #fff;
+  }
+  .terminal-body h3::before{ content: "$ "; color: var(--mustard); }
+  .terminal-body p{ font-size: .92rem; color: var(--terminal-text); flex: 1; }
+  .terminal-card .tag{ background: rgba(255,255,255,.08); color: #A8C4B2; }
+  .terminal-card .card-links a{ color: #9ED4B4; }
+
+  /* ── Sobre mí ────────────────────────── */
+  .about{ display: grid; grid-template-columns: 2fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 760px){ .about{ grid-template-columns: 1fr; } }
+  .about p + p{ margin-top: 14px; }
+  .about p{ color: var(--ink-soft); }
+  .skills{
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .skills h3{ font-family: 'Fraunces', serif; font-size: 1.05rem; margin-bottom: 14px; }
+  .skills ul{ list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .skills li{
+    font-family: 'JetBrains Mono', monospace; font-size: .82rem; color: var(--ink-soft);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .skills li::before{ content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+  /* ── Contacto ────────────────────────── */
+  .contact{
+    text-align: center; padding: 84px 24px;
+  }
+  .contact h2{ margin-bottom: 14px; }
+  .contact p{ color: var(--ink-soft); max-width: 46ch; margin: 0 auto 28px; }
+  .contact-links{ display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  footer{
+    border-top: 1px solid var(--line); padding: 26px 24px; text-align: center;
+    font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">Martina<span>.</span></a>
+    <div class="nav-links">
+      <a href="#diseno">Diseño web</a>
+      <a href="#codigo">Código</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Buenos Aires, Argentina</p>
+    <h1>Hola, soy Martina Monastra. Bienvenido a mi rincon Digital   </em>.</h1>
+    <p>
+      Estudio la Licenciatura en Tecnología Digital en la Universidad Torcuato Di Tella, 
+      donde me formo de manera integral en el mundo del software: 
+      programación, ciencia de datos, sistemas y diseño. 
+      Estos proyectos son una muestra de lo que voy construyendo en el camino.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#diseno">Ver proyectos</a>
+      <a class="btn btn-ghost" href="https://github.com/Martinamonastra20" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="diseno">
+  <div class="wrap">
+    <h2>Diseño web</h2>
+    <p class="section-sub">Páginas interactivas hechas con HTML y CSS. Cada una tiene demo en vivo en GitHub Pages.</p>
+    <div class="grid">
+
+      <!-- Proyecto 1: Shrek -->
+      <article class="browser-card">
+        <div class="browser-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url">shrekmania-vd.vercel.app</span>
+        </div>
+        <div class="browser-screen">Shrekmanía — sitio interactivo</div>
+        <div class="card-body">
+          <h3>Shrekmanía</h3>
+          <p>
+            Página web interactiva dedicada a la película Shrek. Diseño visual propio,
+            animaciones y navegación pensada para explorar el mundo de la película.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Diseño UI</span>
+          </div>
+          <div class="card-links">
+            <a href="https://shrekmania-vd.vercel.app" target="_blank" rel="noopener">Ver demo →</a>
+            <a href="https://github.com/Martinamonastra20/Shrek-website" target="_blank" rel="noopener">Ver código</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Proyecto 2: completar -->
+      <article class="browser-card">
+        <div class="browser-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url">masallavd-deporte....vercel.app</span>
+        </div>
+        <div class="browser-screen">Maqueta de deporte</div>
+        <div class="card-body">
+          <!-- EDITAR: ajustá el nombre y la descripción a tu gusto -->
+          <h3>Maqueta de deporte</h3>
+          <p>
+            Sitio web interactivo sobre deporte, desarrollado con Svelte y Vite.
+            Proyecto grupal con diseño visual propio, desplegado en Vercel.
+          </p>
+          <div class="tags">
+            <span class="tag">Svelte</span><span class="tag">Vite</span><span class="tag">CSS</span>
+          </div>
+          <div class="card-links">
+            <a href="https://masallavd-deporte-monastra-rolon-victorica.vercel.app/" target="_blank" rel="noopener">Ver demo →</a>
+            <a href="https://github.com/Martinamonastra20/Maqueta-de-deporte-" target="_blank" rel="noopener">Ver código</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Proyecto 3: Kit de diseño Discord Premium -->
+      <article class="browser-card">
+        <div class="browser-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url">figma.com — Discord Premium</span>
+        </div>
+        <div class="browser-screen">Kit de diseño — Discord Premium</div>
+        <div class="card-body">
+          <h3>Kit de diseño: Discord Premium</h3>
+          <p>
+            Identidad visual y landing page (desktop y mobile) para una función premium
+            ficticia de Discord: moodboard, sistema tipográfico, paleta de colores,
+            grillas e interfaz completa en Figma. Ejercicio académico de introducción al diseño.
+          </p>
+          <div class="tags">
+            <span class="tag">Figma</span><span class="tag">UI/UX</span><span class="tag">Branding</span>
+          </div>
+          <div class="card-links">
+            <a href="https://www.figma.com/proto/TwxYk3ULDPOjTvEBOGM1em/Monastra---Kit-de-dise%C3%B1o?page-id=0%3A1&node-id=3769-557&t=wXjJNWOud0DAUIpn-1" target="_blank" rel="noopener">Ver en Figma →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="codigo">
+  <div class="wrap">
+    <h2>Código y proyectos académicos</h2>
+    <p class="section-sub">Trabajos de la facultad donde el foco está en algoritmos, estructuras de datos y análisis de datos.</p>
+    <div class="grid">
+
+      <article class="terminal-card">
+        <div class="terminal-bar">agenda.cpp — C++</div>
+        <div class="terminal-body">
+          <h3>Sistema de reservas</h3>
+          <p>
+            Reimplementación de un sistema de reservas para restaurantes en C++,
+            cumpliendo cotas de complejidad específicas por operación.
+            Trabajo en equipo con GitHub.
+          </p>
+          <div class="tags">
+            <span class="tag">C++</span><span class="tag">Estructuras de datos</span><span class="tag">Git</span><span class="tag">En desarrollo</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="terminal-card">
+        <div class="terminal-bar">analisis.qmd — R</div>
+        <div class="terminal-body">
+          <h3>Test de hipótesis en R</h3>
+          <p>
+            Análisis estadístico sobre demoras de reproducción en una plataforma de
+            streaming: planteo de hipótesis, tests, p-valores y conclusiones,
+            documentado en Quarto.
+          </p>
+          <div class="tags">
+            <span class="tag">R</span><span class="tag">Quarto</span><span class="tag">Inferencia</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Martinamonastra20/TP-4-Inferencia---Pay-delay" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="terminal-card">
+        <div class="terminal-bar">wordle.cpp — C++</div>
+        <div class="terminal-body">
+          <h3>Wordle en C++</h3>
+          <p>
+            Implementación del juego Wordle en C++ para la terminal: validación de
+            palabras, comparación letra por letra con pistas de posición y lógica
+            de intentos. Desarrollado en un taller de programación.
+          </p>
+          <div class="tags">
+            <span class="tag">C++</span><span class="tag">Juego</span><span class="tag">Strings</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Martinamonastra20/Taller-de-Wordle-juego-" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="terminal-card">
+        <div class="terminal-bar">lista.h — C++</div>
+        <div class="terminal-body">
+          <h3>Lista enlazada con cursor</h3>
+          <p>
+            Lista doblemente enlazada genérica (<code>Lista&lt;T&gt;</code>) implementada
+            desde cero con templates y manejo manual de memoria: inserción, borrados
+            y un cursor con avance y retroceso.
+          </p>
+          <div class="tags">
+            <span class="tag">C++</span><span class="tag">Templates</span><span class="tag">Punteros</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Martinamonastra20/Taller-Memoria-Dinamica-en-c-" target="_blank" rel="noopener">Ver código →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <h2>Sobre mí</h2>
+        <p>
+          <!-- EDITAR: contá tu historia con tus palabras -->
+          Soy estudiante de Tecnologia Digital en la Universidad Torcuato Di Tella. Lo que más me
+          atrae es construir cosas que la gente pueda ver y usar: por eso disfruto tanto
+          una página web bien diseñada como un algoritmo eficiente.
+        </p>
+        <p>
+          Actualmente curso materias de algoritmos y estructuras de datos, redes de
+          computadoras e inferencia estadística, y en paralelo exploro ideas propias
+          de desarrollo de apps.
+        </p>
+      </div>
+      <aside class="skills">
+        <h3>Herramientas</h3>
+        <ul>
+          <li>HTML / CSS</li>
+          <li>C++</li>
+          <li>Python</li>
+          <li>R / Quarto</li>
+          <li>Git / GitHub</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <h2>¿Hablamos?</h2>
+  <p>Si querés ver más de mi trabajo o tenés una propuesta, escribime.</p>
+  <div class="contact-links">
+    <!-- EDITAR: tu perfil de LinkedIn (si tenés) -->
+    <a class="btn btn-primary" href="mailto:Martinamonastra9@gmail.com">Enviar mail</a>
+    <a class="btn btn-ghost" href="https://github.com/Martinamonastra20" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/TU-PERFIL" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  hecho a mano con HTML y CSS — Buenos Aires, 2026
+</footer>
+
+</body>
+</html>
