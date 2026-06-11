@@ -222,6 +222,66 @@
     border-top: 1px solid var(--line); padding: 26px 24px; text-align: center;
     font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: var(--ink-soft);
   }
+
+  /* ── Animaciones: aparecer al scrollear ── */
+  .reveal{
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible{ opacity: 1; transform: translateY(0); }
+  /* Las tarjetas dentro de una grilla aparecen escalonadas */
+  .grid .reveal:nth-child(2){ transition-delay: .08s; }
+  .grid .reveal:nth-child(3){ transition-delay: .16s; }
+  .grid .reveal:nth-child(4){ transition-delay: .24s; }
+
+  /* ── Microinteracción: tags que se encienden ── */
+  .tag{ transition: transform .15s ease, background .15s ease, color .15s ease; }
+  .browser-card:hover .tag, .featured-card:hover .tag{
+    background: var(--green); color: #fff;
+  }
+
+  /* ── Microinteracción: degradado de Pebble en movimiento lento ── */
+  .featured-visual{
+    background-size: 180% 180%;
+    animation: drift 9s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%, 100%{ background-position: 0% 50%; }
+    50%{ background-position: 100% 50%; }
+  }
+
+
+  /* ── Terminal interactiva ── */
+  .live-terminal{
+    background: var(--terminal); border-radius: var(--radius);
+    overflow: hidden; margin-bottom: 40px;
+    font-family: 'JetBrains Mono', monospace; font-size: .88rem;
+  }
+  .live-terminal .terminal-bar{ cursor: default; }
+  .lt-screen{
+    padding: 20px 22px; min-height: 220px; max-height: 320px; overflow-y: auto;
+    color: var(--terminal-text); line-height: 1.7;
+  }
+  .lt-screen .lt-line{ white-space: pre-wrap; word-break: break-word; }
+  .lt-screen .lt-prompt{ color: var(--mustard); }
+  .lt-screen .lt-cmd{ color: #fff; }
+  .lt-screen a{ color: #9ED4B4; }
+  .lt-input-row{
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 22px 18px;
+  }
+  .lt-input-row .lt-prompt{ color: var(--mustard); font-family: 'JetBrains Mono', monospace; font-size: .88rem; flex-shrink: 0; }
+  #lt-input{
+    background: transparent; border: none; outline: none;
+    color: #fff; font-family: 'JetBrains Mono', monospace; font-size: .88rem;
+    flex: 1; caret-color: var(--mustard);
+  }
+
+  /* Respeta a quien prefiere menos movimiento */
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity: 1; transform: none; transition: none; }
+    .featured-visual{ animation: none; }
+  }
 </style>
 </head>
 <body>
@@ -261,7 +321,7 @@
 <section id="destacado">
   <div class="wrap">
     <p class="featured-eyebrow">Proyecto destacado</p>
-    <article class="featured-card">
+    <article class="featured-card reveal">
       <div class="featured-text">
         <h3>Pebble</h3>
         <p class="featured-tagline">Ya se conocieron. Todavía no lo saben.</p>
@@ -288,12 +348,12 @@
 
 <section id="diseno">
   <div class="wrap">
-    <h2>Diseño web</h2>
+    <h2 class="reveal">Diseño web</h2>
     <p class="section-sub">Páginas y visualizaciones interactivas. Cada una tiene su demo en vivo.</p>
     <div class="grid">
 
       <!-- Proyecto 1: Shrek -->
-      <article class="browser-card">
+      <article class="browser-card reveal">
         <div class="browser-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
           <span class="url">shrekmania-vd.vercel.app</span>
@@ -316,7 +376,7 @@
       </article>
 
       <!-- Proyecto 2: Maqueta de deporte -->
-      <article class="browser-card">
+      <article class="browser-card reveal">
         <div class="browser-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
           <span class="url">masallavd-deporte.vercel.app</span>
@@ -339,7 +399,7 @@
       </article>
 
       <!-- Proyecto 3: Proyecto de escalas -->
-      <article class="browser-card">
+      <article class="browser-card reveal">
         <div class="browser-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
           <span class="url">vd-parcial-astrada-monastra.vercel.app</span>
@@ -363,7 +423,7 @@
       </article>
 
       <!-- Proyecto 4: Kit de diseño Discord Premium -->
-      <article class="browser-card">
+      <article class="browser-card reveal">
         <div class="browser-bar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
           <span class="url">figma.com — Discord Premium</span>
@@ -391,11 +451,24 @@
 
 <section id="codigo">
   <div class="wrap">
-    <h2>Código y proyectos académicos</h2>
-    <p class="section-sub">Trabajos de la facultad donde el foco está en algoritmos, estructuras de datos y análisis de datos.</p>
+    <h2 class="reveal">Código y proyectos académicos</h2>
+    <p class="section-sub">Trabajos de la facultad donde el foco está en algoritmos, estructuras de datos y análisis de datos. Y sí, la terminal de abajo es de verdad: probá escribir <strong>help</strong>.</p>
+
+    <!-- Terminal interactiva -->
+    <div class="live-terminal reveal" id="live-terminal">
+      <div class="terminal-bar">martina@portfolio: ~</div>
+      <div class="lt-screen" id="lt-screen">
+        <div class="lt-line">Bienvenido a mi terminal. Escribí <span class="lt-cmd">help</span> para ver los comandos.</div>
+      </div>
+      <div class="lt-input-row">
+        <span class="lt-prompt">martina@portfolio:~$</span>
+        <input id="lt-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal interactiva: escribí un comando" />
+      </div>
+    </div>
+
     <div class="grid">
 
-      <article class="terminal-card">
+      <article class="terminal-card reveal">
         <div class="terminal-bar">agenda.cpp — C++</div>
         <div class="terminal-body">
           <h3>Sistema de reservas</h3>
@@ -410,7 +483,7 @@
         </div>
       </article>
 
-      <article class="terminal-card">
+      <article class="terminal-card reveal">
         <div class="terminal-bar">analisis.qmd — R</div>
         <div class="terminal-body">
           <h3>Test de hipótesis en R</h3>
@@ -428,7 +501,7 @@
         </div>
       </article>
 
-      <article class="terminal-card">
+      <article class="terminal-card reveal">
         <div class="terminal-bar">wordle.cpp — C++</div>
         <div class="terminal-body">
           <h3>Wordle en C++</h3>
@@ -446,7 +519,7 @@
         </div>
       </article>
 
-      <article class="terminal-card">
+      <article class="terminal-card reveal">
         <div class="terminal-bar">lista.h — C++</div>
         <div class="terminal-body">
           <h3>Lista enlazada con cursor</h3>
@@ -506,14 +579,138 @@
   <p>Si querés ver más de mi trabajo o tenés una propuesta, escribime.</p>
   <div class="contact-links">
     <a class="btn btn-primary" href="mailto:Martinamonastra9@gmail.com">Enviar mail</a>
+    <a class="btn btn-ghost" href="cv-martina-monastra.pdf" target="_blank" rel="noopener">Descargar CV</a>
     <a class="btn btn-ghost" href="https://github.com/Martinamonastra20" target="_blank" rel="noopener">GitHub</a>
     <a class="btn btn-ghost" href="https://www.linkedin.com/in/martina-monastra-aab85a286/" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </section>
 
 <footer>
-   Buenos Aires, 2026
+  Buenos Aires, 2026
 </footer>
+
+<script>
+/* ─────────────────────────────────────────
+   1. Aparecer al scrollear (IntersectionObserver)
+   ───────────────────────────────────────── */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(el){ el.classList.add('visible'); });
+    return;
+  }
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  els.forEach(function(el){ obs.observe(el); });
+})();
+
+/* ─────────────────────────────────────────
+   2. Terminal interactiva
+   ───────────────────────────────────────── */
+(function(){
+  var screen = document.getElementById('lt-screen');
+  var input = document.getElementById('lt-input');
+  var box = document.getElementById('live-terminal');
+  if(!screen || !input) return;
+
+  var proyectos = {
+    'pebble':   { desc: 'App de citas con gemelos digitales de IA', url: 'https://pebble.ar/' },
+    'shrek':    { desc: 'Sitio interactivo sobre la película Shrek', url: 'https://shrekmania-vd.vercel.app' },
+    'deporte':  { desc: 'Sitio interactivo sobre deporte (Svelte)', url: 'https://masallavd-deporte-monastra-rolon-victorica.vercel.app/' },
+    'escalas':  { desc: 'Visualización de datos: natalidad en China', url: 'https://vd-parcial-astrada-monastra.vercel.app/' },
+    'wordle':   { desc: 'Wordle en C++ para la terminal', url: 'https://github.com/Martinamonastra20/Taller-de-Wordle-juego-' },
+    'lista':    { desc: 'Lista enlazada genérica con cursor (C++)', url: 'https://github.com/Martinamonastra20/Taller-Memoria-Dinamica-en-c-' },
+    'tp4':      { desc: 'Test de hipótesis en R sobre play-delay', url: 'https://github.com/Martinamonastra20/TP-4-Inferencia---Pay-delay' }
+  };
+
+  function esc(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function print(html){
+    var div = document.createElement('div');
+    div.className = 'lt-line';
+    div.innerHTML = html;
+    screen.appendChild(div);
+    screen.scrollTop = screen.scrollHeight;
+  }
+  function echoCmd(cmd){
+    print('<span class="lt-prompt">martina@portfolio:~$</span> <span class="lt-cmd">' + esc(cmd) + '</span>');
+  }
+
+  var comandos = {
+    'help': function(){
+      print('Comandos disponibles:');
+      print('  <span class="lt-cmd">ls</span>             — listar mis proyectos');
+      print('  <span class="lt-cmd">abrir &lt;nombre&gt;</span> — abrir un proyecto (ej: abrir pebble)');
+      print('  <span class="lt-cmd">sobre-mi</span>       — quién soy');
+      print('  <span class="lt-cmd">contacto</span>       — cómo escribirme');
+      print('  <span class="lt-cmd">clear</span>          — limpiar la pantalla');
+    },
+    'ls': function(){
+      Object.keys(proyectos).forEach(function(k){
+        var pad = (k + '          ').slice(0, 10);
+        print('  <span class="lt-cmd">' + pad + '</span> ' + proyectos[k].desc);
+      });
+      print('Tip: <span class="lt-cmd">abrir &lt;nombre&gt;</span> para visitarlo.');
+    },
+    'sobre-mi': function(){
+      print('Martina Monastra — estudiante de la Licenciatura en Tecnología');
+      print('Digital (UTDT). Programación, datos, sistemas y diseño.');
+      print('Actualmente construyendo Pebble: una app de citas con IA.');
+    },
+    'contacto': function(){
+      print('mail:     <a href="mailto:Martinamonastra9@gmail.com">Martinamonastra9@gmail.com</a>');
+      print('github:   <a href="https://github.com/Martinamonastra20" target="_blank" rel="noopener">github.com/Martinamonastra20</a>');
+      print('linkedin: <a href="https://www.linkedin.com/in/martina-monastra-aab85a286/" target="_blank" rel="noopener">linkedin.com/in/martina-monastra</a>');
+    },
+    'clear': function(){
+      screen.innerHTML = '';
+    }
+  };
+
+  function ejecutar(raw){
+    var cmd = raw.trim();
+    if(!cmd) return;
+    echoCmd(cmd);
+    var partes = cmd.toLowerCase().split(/\s+/);
+    var base = partes[0];
+
+    if(base === 'abrir' || base === 'open'){
+      var nombre = partes[1];
+      if(nombre && proyectos[nombre]){
+        print('Abriendo ' + nombre + '... <a href="' + proyectos[nombre].url + '" target="_blank" rel="noopener">' + proyectos[nombre].url + '</a>');
+        window.open(proyectos[nombre].url, '_blank', 'noopener');
+      } else {
+        print('No encuentro ese proyecto. Probá <span class="lt-cmd">ls</span> para ver los nombres.');
+      }
+      return;
+    }
+    if(comandos[base]){
+      comandos[base]();
+    } else if(base === 'hola' || base === 'hi'){
+      print('¡Hola! 👋 Escribí <span class="lt-cmd">help</span> para empezar.');
+    } else {
+      print('comando no encontrado: ' + esc(base) + ' — probá <span class="lt-cmd">help</span>');
+    }
+  }
+
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      ejecutar(input.value);
+      input.value = '';
+    }
+  });
+  // Click en cualquier parte de la terminal enfoca el input
+  box.addEventListener('click', function(){ input.focus(); });
+})();
+
+</script>
 
 </body>
 </html>
