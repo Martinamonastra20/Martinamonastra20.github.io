@@ -66,6 +66,26 @@
 
   /* ── Hero ────────────────────────────── */
   header.hero{ padding: 88px 0 72px; border-bottom: 1px solid var(--line); }
+  /* ── Cierre de página con video (contacto + footer) ── */
+  .page-end{
+    position: relative; overflow: hidden;
+    border-top: 1px solid var(--line);
+  }
+  .video-bg{
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 85%; z-index: 0;
+  }
+  .video-overlay{
+    position: absolute; inset: 0; z-index: 1;
+    background: rgba(251,251,247,.68);
+  }
+  .page-end .contact, .page-end footer{
+    position: relative; z-index: 2; background: transparent;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .video-bg{ display: none; }
+    .video-overlay{ background: var(--bg); }
+  }
   .eyebrow{
     font-family: 'JetBrains Mono', monospace; font-size: .78rem;
     letter-spacing: .08em; color: var(--green); text-transform: uppercase;
@@ -305,7 +325,7 @@
     <h1>Hola, soy Martina Monastra.<br>
       Bienvenido a <em>mi rincón digital</em>.</h1>
     <p>
-      Estudio la Licenciatura en Tecnología Digital en la Universidad Torcuato Di Tella,
+      Me encuentro actualmente estudiando la Licenciatura en Tecnología Digital en la Universidad Torcuato Di Tella,
       donde me formo de manera integral en el mundo del software:
       programación, ciencia de datos, sistemas y diseño.
       Estos proyectos son una muestra de lo que voy construyendo en el camino.
@@ -553,8 +573,8 @@
           y usar: desde una página con identidad propia hasta una app pensada de punta a punta.
         </p>
         <p>
-          Actualmente me encuentro en mis ultimos años de facultad,
-          aprendiendo dia a dia sobre diseño y programación.
+          Actualmente me encuentro finalizando mis ultimos años de facultad,
+          continuamente aprendiendo y con mucha curiosidad.
         </p>
       </div>
       <aside class="skills">
@@ -575,18 +595,25 @@
   </div>
 </section>
 
-<section id="contacto" class="contact">
-  <p>Si querés ver más de mi trabajo o tenés una propuesta, escribime.</p>
-  <div class="contact-links">
-    <a class="btn btn-primary" href="mailto:Martinamonastra9@gmail.com">Enviar mail</a>
-    <a class="btn btn-ghost" href="https://github.com/Martinamonastra20" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn btn-ghost" href="https://www.linkedin.com/in/martina-monastra-aab85a286/" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
-</section>
+<div class="page-end">
+  <video class="video-bg" autoplay loop muted playsinline aria-hidden="true">
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" type="video/mp4" />
+  </video>
+  <div class="video-overlay"></div>
 
-<footer>
-  Buenos Aires, 2026
-</footer>
+  <section id="contacto" class="contact">
+    <p>Si querés ver más de mi trabajo o tenés una propuesta, escribime.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:Martinamonastra9@gmail.com">Enviar mail</a>
+      <a class="btn btn-ghost" href="https://github.com/Martinamonastra20" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/martina-monastra-aab85a286/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    Buenos Aires, 2026
+  </footer>
+</div>
 
 <script>
 /* ─────────────────────────────────────────
